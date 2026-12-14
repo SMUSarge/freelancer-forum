@@ -27,6 +27,16 @@ function generateFreelancer() {
   };
 }
 
+function renderFreelancer(freelancer) {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+    <td>${freelancer.name}</td>
+    <td>${freelancer.occupation}</td>
+    <td>${freelancer.rate}</td>
+  `;
+  return tr;
+}
+
 function generateFreelancers(num) {
   const freelancers = [];
   for (let i = 0; i < num; i++) {
@@ -37,3 +47,13 @@ function generateFreelancers(num) {
 
 const freelancers = generateFreelancers(NUM_FREELANCERS);
 console.log(freelancers);
+
+function render(freelancers) {
+  const $app = document.querySelector("#app");
+  $app.innerHTML = `<tbody id="FreelancerRows"></tbody>`;
+  $app
+    .querySelector("#FreelancerRows")
+    .replaceWith(...freelancers.map(renderFreelancer));
+}
+
+render(freelancers);
