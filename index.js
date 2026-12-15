@@ -26,13 +26,7 @@ function generateFreelancer() {
     rate: getRandomInt(PRICE_RANGE.min, PRICE_RANGE.max),
   };
 }
-function averageRate(freelancers) {
-  const total = freelancers.reduce(
-    (sum, freelancer) => sum + freelancer.rate,
-    0,
-  );
-  return total / freelancers.length;
-}
+
 function renderFreelancer(freelancer) {
   const tr = document.createElement("tr");
   tr.innerHTML = `
@@ -42,7 +36,13 @@ function renderFreelancer(freelancer) {
   `;
   return tr;
 }
-
+function averageRate(freelancers) {
+  const total = freelancers.reduce(
+    (sum, freelancer) => sum + freelancer.rate,
+    0,
+  );
+  return total / freelancers.length;
+}
 function generateFreelancers(num) {
   const initialFreelancers = [];
   for (let i = 0; i < num; i++) {
