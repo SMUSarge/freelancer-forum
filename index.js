@@ -26,7 +26,13 @@ function generateFreelancer() {
     rate: getRandomInt(PRICE_RANGE.min, PRICE_RANGE.max),
   };
 }
-
+function averageRate(freelancers) {
+  const total = freelancers.reduce(
+    (sum, freelancer) => sum + freelancer.rate,
+    0,
+  );
+  return total / freelancers.length;
+}
 function renderFreelancer(freelancer) {
   const tr = document.createElement("tr");
   tr.innerHTML = `
@@ -38,22 +44,24 @@ function renderFreelancer(freelancer) {
 }
 
 function generateFreelancers(num) {
-  const freelancers = [];
+  const initialFreelancers = [];
   for (let i = 0; i < num; i++) {
-    freelancers.push(generateFreelancer());
+    initialFreelancers.push(generateFreelancer());
   }
-  return freelancers;
+  return initialFreelancers;
 }
-
 const freelancers = generateFreelancers(NUM_FREELANCERS);
 console.log(freelancers);
 
-function render(freelancers) {
+function renderFreelancers(freelancers) {
   const $app = document.querySelector("#app");
-  $app.innerHTML = `<tbody id="FreelancerRows"></tbody>`;
+  $app.innerHTML = `<h1>Freelancer Forum</h1>
+  <p>Average rate: ${averageRate(freelancers)}</p>
+  <table><tbody id="FreelancerRows"></tbody></table>`;
+
   $app
     .querySelector("#FreelancerRows")
     .replaceWith(...freelancers.map(renderFreelancer));
 }
 
-render(freelancers);
+renderFreelancers(freelancers);
