@@ -57,7 +57,16 @@ function renderFreelancers(freelancers) {
   const $app = document.querySelector("#app");
   $app.innerHTML = `<h1>Freelancer Forum</h1>
   <p>Average rate: ${averageRate(freelancers)}</p>
-  <table><tbody id="FreelancerRows"></tbody></table>`;
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Occupation</th>
+        <th>Rate</th>
+      </tr>
+    </thead>
+    <tbody id="FreelancerRows"></tbody>
+  </table>`;
 
   $app
     .querySelector("#FreelancerRows")
